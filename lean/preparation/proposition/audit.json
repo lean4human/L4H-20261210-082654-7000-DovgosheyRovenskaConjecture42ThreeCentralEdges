@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The witness y = p supplies zero, as in Lemma 3.1. Positive central values force a distinct witness.",
+      "clause": "distance-center",
+      "conclusion": "Membership means exactly nonnegativity and the stated pointwise realization of that same value t.",
+      "definitions": "The set is formed from the nonnegative real distance values realized from every base point, as in Definition 1.1.",
+      "dependencies": "MetricSpace supplies dist and its ordinary properties. Nat.card later counts the values in this set.",
+      "hypotheses": "The ambient metric supplies dist, and the finiteness of each carrier used in the conjecture is imposed in the target binders.",
+      "nonvacuity": "For either carrier in the conjecture there are at least four points, and zero is always realized at every base point.",
+      "quantifiers": "For each fixed real t, every base point p independently admits a realizing point y in the same carrier.",
+      "scope_and_credit": "Definition 1.1 in the paper defines the center. Definition 1.2 counts all its values in the term 3-central.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero distance contributes to the center count but yields no loop. Each unordered edge is counted once.",
+      "clause": "central-graph",
+      "conclusion": "An unordered pair of two distinct points is an edge exactly when its distance is in the distance center.",
+      "definitions": "SimpleGraph.fromRel forms a symmetric and irreflexive adjacency relation. Metric symmetry makes either orientation equivalent.",
+      "dependencies": "The definition uses dist, the registered distance center, and Mathlib SimpleGraph.fromRel. The comparison uses edgeSet.",
+      "hypotheses": "Distinct vertices are required at the graph level. Membership uses the center of the same metric space.",
+      "nonvacuity": "A three-element center has two positive values, and their pointwise witnesses supply edges incident to each vertex.",
+      "quantifiers": "The adjacency rule applies to every pair of distinct vertices in the entire carrier of either space.",
+      "scope_and_credit": "This is Definition 1.2, read with the abstract’s distinct-vertex wording and the simple-graph convention in §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finiteness and at least four points give a finite positive attained diameter. The graph excludes self-loops.",
+      "clause": "diametrical-graph",
+      "conclusion": "The resulting graph has exactly those edges whose metric length attains the diameter of X.",
+      "definitions": "Metric.diam on Set.univ is the metric diameter of X. The unordered adjacency is the diameter relation on distinct pairs.",
+      "dependencies": "The formula uses Mathlib Metric.diam on the whole space and SimpleGraph.fromRel, with metric symmetry.",
+      "hypotheses": "The use in clause (i) is on a finite metric carrier with at least four points, within the scope of Definition 2.14.",
+      "nonvacuity": "A maximizing pair exists in the finite carrier, and positivity of the maximum gives a pair of distinct points.",
+      "quantifiers": "All distinct pairs of vertices in the carrier X are tested against the diameter of the entire carrier.",
+      "scope_and_credit": "This applies the metric diametrical graph of Definition 2.14 and the diameter from §2 of the cited paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order four is included. The cardinality tests count actual points and include zero among the central distances.",
+      "clause": "outer-scope-and-equivalence",
+      "conclusion": "The frozen target states both implications between clause (i) for X and the universal comparison in clause (ii).",
+      "definitions": "Fintype supplies the finite carrier, MetricSpace supplies its metric, and IsUltrametricDist expresses the strong triangle inequality.",
+      "dependencies": "The biconditional combines the specific structural predicate with the same-order comparison built from the center and central graph.",
+      "hypotheses": "The subject space is ultrametric, has at least four points, and has exactly three distinct central distances including zero.",
+      "nonvacuity": "The fixed upstream refutation exhibits an ultrametric at order four that passes both cardinality tests.",
+      "quantifiers": "The outer quantifier covers every finite carrier and metric structure satisfying the ultrametric condition and the two cardinality tests.",
+      "scope_and_credit": "The authors propose the positive equivalence in Conjecture 4.2. The fixed TrureTuring declaration separately proves its negation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both parts contain at least two vertices. At order four both sizes must be two, so a tie is allowed.",
+      "clause": "condition-i-bipartition",
+      "conclusion": "The diametrical graph itself is the complete bipartite graph on the chosen parts, with every cross edge and no within-part edges.",
+      "definitions": "Disjointness and union with Set.univ describe a partition. Mapping the complete bipartite graph along the subtype inclusions transfers all cross edges to X.",
+      "dependencies": "The graph equality uses the registered diameter graph, completeBipartiteGraph, SimpleGraph.map, and natural cardinalities of the subtypes.",
+      "hypotheses": "Both the disjoint cover and the exact equality of the smaller part size to two are required in clause (i).",
+      "nonvacuity": "The archived upstream xcondition at order four has two two-point parts and verifies this complete bipartite equality.",
+      "quantifiers": "Clause (i) chooses two subsets A and B of the same X. The same choices supply the vertex sets for the subsequent stars.",
+      "scope_and_credit": "Conjecture 4.2(i) specifies the diameter graph on its actual partition. Definition 2.13 describes complete multipartite adjacency.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A star on two points has exactly one edge, even though either endpoint can serve as the chosen center.",
+      "clause": "condition-i-stars",
+      "conclusion": "Graph supremum on X takes the edge union. Equality requires all diameter and star edges and excludes any further central edges.",
+      "definitions": "SimpleGraph.starGraph on a part subtype has that entire subtype as vertex carrier. Its image in X makes the same star edges available for the union.",
+      "dependencies": "The equality uses the registered central and diametrical graphs, Mathlib starGraph, subtype inclusions, and graph supremum.",
+      "hypotheses": "The centers belong to their respective part subtypes, and both parts have size at least two by the preceding conjuncts.",
+      "nonvacuity": "At the qualifying four-point ultrametric in xcondition, each of the two stars contributes one internal edge.",
+      "quantifiers": "Existential witnesses a : A and b : B choose one star center in each of the same two parts used for the diameter graph.",
+      "scope_and_credit": "The stars and their equality with the specified union are the second part of clause (i), with stars defined by Definition 2.12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite equal order is automatic from the source size equation. It excludes empty and smaller comparators and retains order four.",
+      "clause": "condition-ii-unrestricted-comparison",
+      "conclusion": "The left edge count belongs to X and must be at most the right edge count for every qualifying Y, with equality allowed.",
+      "definitions": "The registered central graph is formed separately from each metric. Nat.card of edgeSet counts the actual unordered edges.",
+      "dependencies": "The comparison uses Fintype.card, Nat.card, the registered center and SimpleGraph.edgeSet of the registered central graph.",
+      "hypotheses": "Y has a metric and the same finite order and center size as X. The source imposes the ultrametric hypothesis only on X.",
+      "nonvacuity": "X itself is an eligible comparator. The fixed upstream result also supplies an ordinary four-point metric with four central edges.",
+      "quantifiers": "The inner quantifier covers every finite metric space Y at the order of X with exactly three central distances.",
+      "scope_and_credit": "This is the universal comparison of Conjecture 4.2(ii). The separately cited TrureTuring result refutes the implication from (i) to (ii).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c1a52febd533b485b87ce48b6ea7b70fe46677952acdd388068729e3293a08ba",
+  "repository": "lean4human/L4H-20261210-082654-7000-DovgosheyRovenskaConjecture42ThreeCentralEdges",
+  "reviewer_operation": "site-review-QBlsqb9pNyZnjjM3Ryy7N7FZxjHhxOCdMLMP5f0MP5o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two clauses of the paper’s Conjecture 4.2 and their outer biconditional are covered. The seven rows account for the three metric constructions, the domain restrictions, the two conjunctive requirements on the same partition, and the unrestricted equal-order edge comparison. Zero is included in the center count and excluded as a loop. The source’s other numbered questions have separate mathematical scopes.",
+  "source_digest": "25ab3c3938e3618a7050b7e6b8082a0d8e68c4aacde31cc89830a7b5cfb32491",
+  "target_id": "proposition"
+}

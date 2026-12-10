@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite metric space $(X,d)$, its center of distances is\n$$\nC(X)=\\{t\\in\\mathbb{R}_{\\ge 0}:\\forall p\\in X\\;\\exists y\\in X,\\ d(y,p)=t\\}.\n$$",
+      "id": "distance-center",
+      "lean_fragment": "{t | 0 ≤ t ∧ ∀ p : X, ∃ y : X, dist y p = t}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The central graph $CG_X$ joins distinct vertices of $X$ whose distance belongs to $C(X)$.",
+      "id": "central-graph",
+      "lean_fragment": "SimpleGraph.fromRel fun u v => dist u v ∈ wishpoolCentralEdgesCenter X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The diametrical graph $G_X$ joins distinct vertices of $X$ whose distance equals $\\operatorname{diam}(X,d)$.",
+      "id": "diametrical-graph",
+      "lean_fragment": "SimpleGraph.fromRel fun u v => dist u v = Metric.diam (Set.univ : Set X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(X,d)$ be a finite ultrametric space with $|X|\\ge 4$ and $|C(X)|=3$. The conjecture asserts that the following two conditions are equivalent for every such space.",
+      "id": "outer-scope-and-equivalence",
+      "lean_fragment": "∀ (X : Type) [Fintype X] [MetricSpace X],\n    IsUltrametricDist X → 4 ≤ Fintype.card X → Nat.card (wishpoolCentralEdgesCenter X) = 3 →\n    (wishpoolCentralEdgesConditionI X ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $G_X$ is complete bipartite on a partition $X=X_1\\sqcup X_2$ with $\\min\\{|X_1|,|X_2|\\}=2$.",
+      "id": "condition-i-bipartition",
+      "lean_fragment": "Disjoint A B ∧ A ∪ B = Set.univ ∧ min (Nat.card A) (Nat.card B) = 2 ∧\n    wishpoolCentralEdgesDiametricalGraph X =\n      (completeBipartiteGraph A B).map\n        (Sum.elim (fun x : A => (x : X)) (fun x : B => (x : X)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There are star graphs $S_1$ and $S_2$ with $V(S_1)=X_1$ and $V(S_2)=X_2$ such that $CG_X=G_X\\cup S_1\\cup S_2$.",
+      "id": "condition-i-stars",
+      "lean_fragment": "wishpoolCentralEdgesCentralGraph X = wishpoolCentralEdgesDiametricalGraph X ⊔\n      (SimpleGraph.starGraph a).map (fun x : A => (x : X)) ⊔\n      (SimpleGraph.starGraph b).map (fun x : B => (x : X))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite metric space $(Y,\\rho)$ with $|Y|=|X|$ and $|C(Y)|=3$, the central graphs satisfy\n   $$\n   |E(CG_X)|\\le |E(CG_Y)|.\n   $$",
+      "id": "condition-ii-unrestricted-comparison",
+      "lean_fragment": "∀ (Y : Type) [Fintype Y] [MetricSpace Y],\n        Nat.card (wishpoolCentralEdgesCenter Y) = 3 → Fintype.card Y = Fintype.card X →\n        Nat.card (wishpoolCentralEdgesCentralGraph X).edgeSet ≤\n          Nat.card (wishpoolCentralEdgesCentralGraph Y).edgeSet",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-42249bfb49f2fb6e1a5c8d7b638a52e6eaf4f717",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full conjectured equivalence on the specified finite ultrametric carriers and keeps the comparison class of all same-order three-central metrics.",
+      "credit": "Oleksiy Dovgoshey and Olga Rovenska proposed the equivalence in arXiv:2610.11596v1, §4, p. 13. The fixed TrureTuring declaration gives the later formal refutation.",
+      "motivation": "The paper studies extremal edge counts of central graphs. Conjecture 4.2 asks whether a specific diameter partition and two internal stars characterize edge minimizers among same-order three-central metric spaces.",
+      "statement": "For a finite metric space $(X,d)$, its center of distances is\n$$\nC(X)=\\{t\\in\\mathbb{R}_{\\ge 0}:\\forall p\\in X\\;\\exists y\\in X,\\ d(y,p)=t\\}.\n$$\nThe central graph $CG_X$ joins distinct vertices of $X$ whose distance belongs to $C(X)$. The diametrical graph $G_X$ joins distinct vertices of $X$ whose distance equals $\\operatorname{diam}(X,d)$.\n\nLet $(X,d)$ be a finite ultrametric space with $|X|\\ge 4$ and $|C(X)|=3$. The conjecture asserts that the following two conditions are equivalent for every such space.\n\n1. The graph $G_X$ is complete bipartite on a partition $X=X_1\\sqcup X_2$ with $\\min\\{|X_1|,|X_2|\\}=2$. There are star graphs $S_1$ and $S_2$ with $V(S_1)=X_1$ and $V(S_2)=X_2$ such that $CG_X=G_X\\cup S_1\\cup S_2$.\n2. For every finite metric space $(Y,\\rho)$ with $|Y|=|X|$ and $|C(Y)|=3$, the central graphs satisfy\n   $$\n   |E(CG_X)|\\le |E(CG_Y)|.\n   $$\n",
+      "title": "Dovgoshey–Rovenska Conjecture 4.2 on Edge-Minimal 3-Central Graphs"
+    },
+    "zh": {
+      "contribution": "形式化目标保留有限超度量空间上的完整双向等价，以及对所有同阶三中心度量空间的比较范围。",
+      "credit": "Oleksiy Dovgoshey 与 Olga Rovenska 在 arXiv:2610.11596v1 第 4 节第 13 页提出该等价。后续形式化否证归于引用的 TrureTuring 固定声明。",
+      "motivation": "论文研究中心图的边数极值。猜想 4.2 询问，特定的直径二部划分与部内星图能否刻画同阶三中心度量空间里的最少边数情形。",
+      "statement": "设 $(X,d)$ 为有限度量空间。它的距离中心定义为\n$$\nC(X)=\\{t\\in\\mathbb{R}_{\\ge 0}:\\forall p\\in X\\;\\exists y\\in X,\\ d(y,p)=t\\}.\n$$\n中心图 $CG_X$ 以 $X$ 为顶点集，两个不同顶点在其距离属于 $C(X)$ 时相邻。直径图 $G_X$ 也以 $X$ 为顶点集，两个不同顶点在其距离等于 $\\operatorname{diam}(X,d)$ 时相邻。\n\n设 $(X,d)$ 为满足 $|X|\\ge 4$ 和 $|C(X)|=3$ 的有限超度量空间。猜想断言，对每个这样的空间，下列两个条件等价。\n\n1. 直径图 $G_X$ 是以 $X=X_1\\sqcup X_2$ 为二部划分的完全二部图，且 $\\min\\{|X_1|,|X_2|\\}=2$。存在星图 $S_1$ 和 $S_2$，使得 $V(S_1)=X_1$、$V(S_2)=X_2$，且 $CG_X=G_X\\cup S_1\\cup S_2$。\n2. 对每个满足 $|Y|=|X|$ 和 $|C(Y)|=3$ 的有限度量空间 $(Y,\\rho)$，其中心图满足\n   $$\n   |E(CG_X)|\\le |E(CG_Y)|.\n   $$",
+      "title": "3-中心图的最少边数与结构（Dovgoshey–Rovenska 猜想 4.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082654-7000-DovgosheyRovenskaConjecture42ThreeCentralEdges",
+  "review_scope": {
+    "boundary_cases": "At order four the two parts both have size two. The distance center includes zero while the simple graph excludes loops. The comparison permits equality and applies to every qualifying metric.",
+    "correspondence": {
+      "conclusion": "Clause (i) specifies the complete bipartite diametrical graph and its union with the two stars. Clause (ii) is the universal edge-count inequality. The target asserts their equivalence.",
+      "correspondence": "Finite cardinalities are represented by Fintype.card or Nat.card as appropriate. Mapped bipartite and star graphs use the same vertices as the paper, and their supremum gives the required edge union.",
+      "definitions": "Definitions 1.1 and 1.2 give the distance center and simple central graph. Definitions 2.12 to 2.14 give stars, complete multipartite graphs, and the diametrical graph.",
+      "hypotheses": "X is finite and ultrametric with at least four points and exactly three central distances. Y ranges over metrics of equal order with the same center cardinality.",
+      "reviewer": "site-review-QBlsqb9pNyZnjjM3Ryy7N7FZxjHhxOCdMLMP5f0MP5o",
+      "scope": "The registration fixes the full positive conjecture including both directions. Conjecture 4.1 and Problems 1.3 and 4.3 have separate targets.",
+      "source_statement": "Conjecture 4.2 in §4 on printed and PDF page 13 of arXiv:2610.11596v1 states an equivalence for finite three-central ultrametric spaces of order at least four."
+    },
+    "dependencies": "The target uses Mathlib metric and simple-graph definitions from its two imports. The later TrureTuring result is a separate proof reference and supplies no hypothesis of the frozen proposition.",
+    "domains": "The binders range over finite carriers with metric structures. Every finite metric space can be relabeled on a finite small type with the metric and the stated graph data preserved.",
+    "nonvacuity": "The paper’s subject restrictions are jointly realizable at order four, as witnessed by the fixed upstream ultrametric. At a minimum the comparison includes X with its own metric.",
+    "preparer": "site-publication-42249bfb49f2fb6e1a5c8d7b638a52e6eaf4f717",
+    "reviewer": "site-review-QBlsqb9pNyZnjjM3Ryy7N7FZxjHhxOCdMLMP5f0MP5o",
+    "source_sha256": "25ab3c3938e3618a7050b7e6b8082a0d8e68c4aacde31cc89830a7b5cfb32491",
+    "target_digest": "6545dde65d05a9d16e5e167ccca69e0a2c7695a2297cf3ec94e6a3e3dcffe79c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oleksiy Dovgoshey",
+      "Olga Rovenska"
+    ],
+    "locator": "§4, Conjecture 4.2, clauses (i) and (ii), printed p. 13 (PDF p. 13).",
+    "path": "README.md",
+    "prior_credit": "Oleksiy Dovgoshey and Olga Rovenska proposed the equivalence in Conjecture 4.2. The cited TrureTuring declaration refutes it using a four-point ultrametric that satisfies (i) with six central edges and a four-point metric comparator with four central edges.",
+    "revision": "42249bfb49f2fb6e1a5c8d7b638a52e6eaf4f717",
+    "sha256": "25ab3c3938e3618a7050b7e6b8082a0d8e68c4aacde31cc89830a7b5cfb32491"
+  },
+  "source_digest": "25ab3c3938e3618a7050b7e6b8082a0d8e68c4aacde31cc89830a7b5cfb32491",
+  "sources": {
+    "README.md": {
+      "sha256": "25ab3c3938e3618a7050b7e6b8082a0d8e68c4aacde31cc89830a7b5cfb32491"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Padics.PadicNumbers\nimport Mathlib.Combinatorics.SimpleGraph.Star\n\ndef wishpoolCentralEdgesCenter (X : Type) [MetricSpace X] : Set ℝ :=\n  {t | 0 ≤ t ∧ ∀ p : X, ∃ y : X, dist y p = t}\n\ndef wishpoolCentralEdgesCentralGraph (X : Type) [MetricSpace X] : SimpleGraph X :=\n  SimpleGraph.fromRel fun u v => dist u v ∈ wishpoolCentralEdgesCenter X\n\nnoncomputable def wishpoolCentralEdgesDiametricalGraph (X : Type) [MetricSpace X] :\n    SimpleGraph X :=\n  SimpleGraph.fromRel fun u v => dist u v = Metric.diam (Set.univ : Set X)\n\ndef wishpoolCentralEdgesConditionI (X : Type) [MetricSpace X] : Prop :=\n  ∃ (A B : Set X) (a : A) (b : B),\n    Disjoint A B ∧ A ∪ B = Set.univ ∧ min (Nat.card A) (Nat.card B) = 2 ∧\n    wishpoolCentralEdgesDiametricalGraph X =\n      (completeBipartiteGraph A B).map\n        (Sum.elim (fun x : A => (x : X)) (fun x : B => (x : X))) ∧\n    wishpoolCentralEdgesCentralGraph X = wishpoolCentralEdgesDiametricalGraph X ⊔\n      (SimpleGraph.starGraph a).map (fun x : A => (x : X)) ⊔\n      (SimpleGraph.starGraph b).map (fun x : B => (x : X))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (X : Type) [Fintype X] [MetricSpace X],\n    IsUltrametricDist X → 4 ≤ Fintype.card X → Nat.card (wishpoolCentralEdgesCenter X) = 3 →\n    (wishpoolCentralEdgesConditionI X ↔\n      ∀ (Y : Type) [Fintype Y] [MetricSpace Y],\n        Nat.card (wishpoolCentralEdgesCenter Y) = 3 → Fintype.card Y = Fintype.card X →\n        Nat.card (wishpoolCentralEdgesCentralGraph X).edgeSet ≤\n          Nat.card (wishpoolCentralEdgesCentralGraph Y).edgeSet)\n",
+    "state": "preparing",
+    "target_digest": "6545dde65d05a9d16e5e167ccca69e0a2c7695a2297cf3ec94e6a3e3dcffe79c"
+  },
+  "target_id": "proposition"
+}
