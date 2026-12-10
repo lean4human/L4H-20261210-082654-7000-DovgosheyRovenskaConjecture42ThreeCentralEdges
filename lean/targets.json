@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-082654-7000-DovgosheyRovenskaConjecture42ThreeCentralEdges",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite metric space $(X,d)$, its center of distances is\n$$\nC(X)=\\{t\\in\\mathbb{R}_{\\ge 0}:\\forall p\\in X\\;\\exists y\\in X,\\ d(y,p)=t\\}.\n$$\nThe central graph $CG_X$ joins distinct vertices of $X$ whose distance belongs to $C(X)$. The diametrical graph $G_X$ joins distinct vertices of $X$ whose distance equals $\\operatorname{diam}(X,d)$.\n\nLet $(X,d)$ be a finite ultrametric space with $|X|\\ge 4$ and $|C(X)|=3$. The conjecture asserts that the following two conditions are equivalent for every such space.\n\n1. The graph $G_X$ is complete bipartite on a partition $X=X_1\\sqcup X_2$ with $\\min\\{|X_1|,|X_2|\\}=2$. There are star graphs $S_1$ and $S_2$ with $V(S_1)=X_1$ and $V(S_2)=X_2$ such that $CG_X=G_X\\cup S_1\\cup S_2$.\n2. For every finite metric space $(Y,\\rho)$ with $|Y|=|X|$ and $|C(Y)|=3$, the central graphs satisfy\n   $$\n   |E(CG_X)|\\le |E(CG_Y)|.\n   $$\n",
+          "title": "Dovgoshey–Rovenska Conjecture 4.2 on Edge-Minimal 3-Central Graphs",
+          "value": "The conjecture asks whether a complete bipartite diameter structure with a star on each part characterizes edge minimizers among 3-central metric spaces of the same order."
+        },
+        "zh": {
+          "statement": "设 $(X,d)$ 为有限度量空间。它的距离中心定义为\n$$\nC(X)=\\{t\\in\\mathbb{R}_{\\ge 0}:\\forall p\\in X\\;\\exists y\\in X,\\ d(y,p)=t\\}.\n$$\n中心图 $CG_X$ 以 $X$ 为顶点集，两个不同顶点在其距离属于 $C(X)$ 时相邻。直径图 $G_X$ 也以 $X$ 为顶点集，两个不同顶点在其距离等于 $\\operatorname{diam}(X,d)$ 时相邻。\n\n设 $(X,d)$ 为满足 $|X|\\ge 4$ 和 $|C(X)|=3$ 的有限超度量空间。猜想断言，对每个这样的空间，下列两个条件等价。\n\n1. 直径图 $G_X$ 是以 $X=X_1\\sqcup X_2$ 为二部划分的完全二部图，且 $\\min\\{|X_1|,|X_2|\\}=2$。存在星图 $S_1$ 和 $S_2$，使得 $V(S_1)=X_1$、$V(S_2)=X_2$，且 $CG_X=G_X\\cup S_1\\cup S_2$。\n2. 对每个满足 $|Y|=|X|$ 和 $|C(Y)|=3$ 的有限度量空间 $(Y,\\rho)$，其中心图满足\n   $$\n   |E(CG_X)|\\le |E(CG_Y)|.\n   $$",
+          "title": "3-中心图的最少边数与结构（Dovgoshey–Rovenska 猜想 4.2）",
+          "value": "该猜想询问，完全二部的直径图及两部上的星图能否刻画同阶 3-中心度量空间中使中心图边数最少的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Oleksiy Dovgoshey",
+          "Olga Rovenska"
+        ],
+        "locator": "§4, Conjecture 4.2, clauses (i) and (ii), printed p. 13 (PDF p. 13).",
+        "path": "README.md",
+        "prior_credit": "Oleksiy Dovgoshey and Olga Rovenska proposed the equivalence in Conjecture 4.2. The cited TrureTuring declaration refutes it using a four-point ultrametric that satisfies (i) with six central edges and a four-point metric comparator with four central edges.",
+        "revision": "42249bfb49f2fb6e1a5c8d7b638a52e6eaf4f717",
+        "sha256": "25ab3c3938e3618a7050b7e6b8082a0d8e68c4aacde31cc89830a7b5cfb32491"
+      },
+      "state": "preparing",
+      "target_digest": "6545dde65d05a9d16e5e167ccca69e0a2c7695a2297cf3ec94e6a3e3dcffe79c"
+    }
+  }
 }
