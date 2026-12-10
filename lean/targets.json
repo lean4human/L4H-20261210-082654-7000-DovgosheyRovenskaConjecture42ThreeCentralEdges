@@ -24,6 +24,30 @@
           "value": "该猜想询问，完全二部的直径图及两部上的星图能否刻画同阶 3-中心度量空间中使中心图边数最少的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "At order four the two parts both have size two. The distance center includes zero while the simple graph excludes loops. The comparison permits equality and applies to every qualifying metric.",
+        "correspondence": {
+          "conclusion": "Clause (i) specifies the complete bipartite diametrical graph and its union with the two stars. Clause (ii) is the universal edge-count inequality. The target asserts their equivalence.",
+          "correspondence": "Finite cardinalities are represented by Fintype.card or Nat.card as appropriate. Mapped bipartite and star graphs use the same vertices as the paper, and their supremum gives the required edge union.",
+          "definitions": "Definitions 1.1 and 1.2 give the distance center and simple central graph. Definitions 2.12 to 2.14 give stars, complete multipartite graphs, and the diametrical graph.",
+          "hypotheses": "X is finite and ultrametric with at least four points and exactly three central distances. Y ranges over metrics of equal order with the same center cardinality.",
+          "reviewer": "site-review-QBlsqb9pNyZnjjM3Ryy7N7FZxjHhxOCdMLMP5f0MP5o",
+          "scope": "The registration fixes the full positive conjecture including both directions. Conjecture 4.1 and Problems 1.3 and 4.3 have separate targets.",
+          "source_statement": "Conjecture 4.2 in §4 on printed and PDF page 13 of arXiv:2610.11596v1 states an equivalence for finite three-central ultrametric spaces of order at least four."
+        },
+        "dependencies": "The target uses Mathlib metric and simple-graph definitions from its two imports. The later TrureTuring result is a separate proof reference and supplies no hypothesis of the frozen proposition.",
+        "domains": "The binders range over finite carriers with metric structures. Every finite metric space can be relabeled on a finite small type with the metric and the stated graph data preserved.",
+        "evidence": {
+          "audit_sha256": "13a49edbd0dc273d5134be3344a91176f143257d440010359bb3ba0e32f23170",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c1a52febd533b485b87ce48b6ea7b70fe46677952acdd388068729e3293a08ba"
+        },
+        "nonvacuity": "The paper’s subject restrictions are jointly realizable at order four, as witnessed by the fixed upstream ultrametric. At a minimum the comparison includes X with its own metric.",
+        "preparer": "site-publication-42249bfb49f2fb6e1a5c8d7b638a52e6eaf4f717",
+        "reviewer": "site-review-QBlsqb9pNyZnjjM3Ryy7N7FZxjHhxOCdMLMP5f0MP5o",
+        "source_sha256": "25ab3c3938e3618a7050b7e6b8082a0d8e68c4aacde31cc89830a7b5cfb32491",
+        "target_digest": "6545dde65d05a9d16e5e167ccca69e0a2c7695a2297cf3ec94e6a3e3dcffe79c"
+      },
       "source": {
         "authors": [
           "Oleksiy Dovgoshey",
@@ -35,7 +59,7 @@
         "revision": "42249bfb49f2fb6e1a5c8d7b638a52e6eaf4f717",
         "sha256": "25ab3c3938e3618a7050b7e6b8082a0d8e68c4aacde31cc89830a7b5cfb32491"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6545dde65d05a9d16e5e167ccca69e0a2c7695a2297cf3ec94e6a3e3dcffe79c"
     }
   }
